@@ -1,3 +1,1 @@
 # programming
-
-#include <stdio.h>
