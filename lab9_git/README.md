@@ -27,3 +27,12 @@
 ![git status](screenshots/screen4.png)
 ![git log](screenshots/screen5.png)
 ![git add and commit](screenshots/screen6.png)
+
+## Оценка 3. Часть 2: Ветки
+### Пункты 1–5. Создание ветки mybranch и переключение
+- Создана ветка mybranch, в списке веток активная ветка отмечена звездочкой *.
+- После git switch mybranch вывод git status изменился: вместо On branch main теперь отображается On branch mybranch.
+
+![Создание и переключение на mybranch](screenshots/screen7.png)
+![Смена ветки и файл2](screenshots/screen8.png)
+![Сравнение веток](screenshots/screen9.png)
