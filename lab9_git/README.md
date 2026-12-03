@@ -47,6 +47,7 @@
 - Команда git diff mybranch master показала разницу между ветками: удаление file1.txt и добавление file2.txt при переходе от mybranch к main.
 - Отчет со скриншотами закоммичен в ветку mybranch, обе ветки (mybranch и master) отправлены на GitHub.
 
-![Сравнение веток](screenshots/screen9.png)
+![Файл 2](screenshots/screen9.png)
 
+![Сравнение веток](screenshots/screen10.png)
 
