@@ -11,7 +11,7 @@ void bubble_sort(int arr[], int n) {
             }
         }
 
-        if (!swapped) {
+        if (!swapped) { // Обменов не было — массив уже отсортирован
             break;
         }
     }
