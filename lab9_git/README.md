@@ -34,5 +34,19 @@
 - После git switch mybranch вывод git status изменился: вместо On branch main теперь отображается On branch mybranch.
 
 ![Создание и переключение на mybranch](screenshots/screen7.png)
-![Смена ветки и файл2](screenshots/screen8.png)
+
+### Пункты 6–12. Коммиты в разных ветках
+- В ветке mybranch создан и закоммичен file1.txt. git log --oneline --graph показал указатель mybranch на новом коммите.
+- После возврата в main команда git log --oneline --graph перестала показывать коммит из mybranch.
+- После создания и коммита file2.txt в main команда git log --oneline --graph --all показала расхождение веток: у main и mybranch теперь разные коммиты.
+
+![Расхождение веток](screenshots/screen8.png)
+
+### Пункты 13–17. Сравнение веток и публикация на GitHub
+- После переключения на mybranch файл file2.txt пропал из рабочей директории (т.к. он в main), зато появился file1.txt.
+- Команда git diff mybranch master показала разницу между ветками: удаление file1.txt и добавление file2.txt при переходе от mybranch к main.
+- Отчет со скриншотами закоммичен в ветку mybranch, обе ветки (mybranch и master) отправлены на GitHub.
+
 ![Сравнение веток](screenshots/screen9.png)
+
+
