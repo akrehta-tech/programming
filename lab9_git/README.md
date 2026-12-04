@@ -78,13 +78,13 @@
 ![Отправка ветки mybranch](screenshots/18.png)
 
 ### Часть 2. Ветки и ff-merge (пункты 1–19)
-- **Пункты 1–9:** В `master` создан файл `greeting.txt` со словом `hello`, затем создана и активирована ветка `feature/uppercase`, в которой содержимое изменено на `HELLO` и закоммичено. 
+- **Пункты 1–9:** В `main` создан файл `greeting.txt` со словом `hello`, затем создана и активирована ветка `feature/uppercase`, в которой содержимое изменено на `HELLO` и закоммичено. 
 
 ![Ветка feature/uppercase и граф коммитов](screenshots/19.png)
 
 ![Добавление изменений в greeting.txt](screenshots/20.png)
 
-- **Пункты 10–19:** После возврата на `master` файл `greeting.txt` содержал `hello`. После сравнения (`git diff master feature/uppercase`) выполнено слияние `git merge feature/uppercase` в режиме `Fast-forward`, содержимое `greeting.txt` обновилось на `HELLO`, а ветка `feature/uppercase` удалена. Далее ветка `mybranch` влита в `master`, итоговый граф и отчёт отправлены на GitHub.
+- **Пункты 10–19:** После возврата на `main` файл `greeting.txt` содержал `hello`. После сравнения (`git diff master feature/uppercase`) выполнено слияние `git merge feature/uppercase` в режиме `Fast-forward`, содержимое `greeting.txt` обновилось на `HELLO`, а ветка `feature/uppercase` удалена. Далее ветка `mybranch` влита в `main`, итоговый граф и отчёт отправлены на GitHub.
 
 ![Слияние веток и итоговый граф коммитов](screenshots/21.png)
 
