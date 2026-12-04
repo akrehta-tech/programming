@@ -86,12 +86,8 @@
 
 - **Пункты 10–19:** После возврата на `master` файл `greeting.txt` содержал `hello`. После сравнения (`git diff master feature/uppercase`) выполнено слияние `git merge feature/uppercase` в режиме `Fast-forward`, содержимое `greeting.txt` обновилось на `HELLO`, а ветка `feature/uppercase` удалена. Далее ветка `mybranch` влита в `master`, итоговый граф и отчёт отправлены на GitHub.
 
-![Слияние веток и итоговый граф коммитов](screenshots/14.png)
+![Слияние веток и итоговый граф коммитов](screenshots/21.png)
 
-![Слияние веток и итоговый граф коммитов](screenshots/17.png)
-![Скрин 18](screenshots/18.png)
-![Скрн 19](screenshots/19.png)
-![Скрн 20](screenshots/20.png)
-![Скрин 21](screenshots/21.png)
-![Скрин 22](screenshots/22.png)
-![Скрин 23](screenshots/23.png)
+![Мержим ветки](screenshots/22.png)
+
+![Финальный просмотр лога](screenshots/23.png)
