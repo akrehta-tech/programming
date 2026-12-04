@@ -44,8 +44,8 @@
 
 ### Пункты 13–17. Сравнение веток и публикация на GitHub
 - После переключения на mybranch файл file2.txt пропал из рабочей директории (т.к. он в main), зато появился file1.txt.
-- Команда git diff mybranch master показала разницу между ветками: удаление file1.txt и добавление file2.txt при переходе от mybranch к main.
-- Отчет со скриншотами закоммичен в ветку mybranch, обе ветки (mybranch и master) отправлены на GitHub.
+- Команда git diff mybranch main показала разницу между ветками: удаление file1.txt и добавление file2.txt при переходе от mybranch к main.
+- Отчет со скриншотами закоммичен в ветку mybranch, обе ветки (mybranch и main) отправлены на GitHub.
 
 ![Файл 2](screenshots/screen9.png)
 
@@ -55,54 +55,38 @@
 ## Оценка 4. Индексация, откат изменений и ff-merge
 
 ### Часть 1. Работа с git diff и git restore (пункты 1–23)
-- **Пункты 3–7:** До `git add` команда `git diff` показывает добавление `main()` в `sort.c`, а `git diff --staged` пуст. После `git add sort.c` ситуация меняется на противоположную: `git diff` пуст, а `git diff --staged` отображает индексированные изменения.
-- **Пункты 8–14:** После удаления элемента массива в `sort.c` файл отобразился в `git status` дважды: в индексе (`{4, 2, 0}`) и в неиндексированных изменениях (`{4, 2}`). Команда `git diff` показала разницу между рабочей копией и индексом, а `git diff --staged` — между индексом и последним коммитом. Команда `git restore --staged sort.c` отменила индексацию.
+**Пункты 1-2:** Переключаемся на ветку mybranch и изменяем файл с сортировкой.
+**Пункты 3–7:** До `git add` команда `git diff` показывает добавление `main()` в `sort.c`, а `git diff --staged` пуст. После `git add sort.c` ситуация меняется на противоположную: `git diff` пуст, а `git diff --staged` отображает индексированные изменения.
+**Пункты 8–14:** После удаления элемента массива в `sort.c` файл отобразился в `git status` дважды: в индексе (`{4, 2, 0}`) и в неиндексированных изменениях (`{4, 2}`). Команда `git diff` показала разницу между рабочей копией и индексом, а `git diff --staged` — между индексом и последним коммитом. Команда `git restore --staged sort.c` отменила индексацию.
 
-![Разница между git diff и git diff --staged](screenshots/8.png)
+![Изменение сортировки и git diff](screenshots/11.png)
 
-![Двойной статус файла и git restore --staged](screenshots/9.png)
+![Разница между git diff и git diff --staged. Исправление в sort.c](screenshots/12.png)
+
+![Делаем diff'ы](screenshots/13.png)
+
+![Смотрим статус и делаем restore](screenshots/14.png)
+
+![Снова смотрим статус](screenshots/15.png)
 
 - **Пункты 15–23:** Изменения зафиксированы коммитом в `mybranch`. После добавления `printf("hello git\n");` в `main()` команда `git restore sort.c` откатила неиндексированные правки к состоянию последнего коммита, а обновлённая ветка `mybranch` отправлена на GitHub.
 
-![Коммит в mybranch и добавление printf](screenshots/10.png)
+![Коммит в mybranch и добавление printf](screenshots/16.png)
 
-![Откат изменений через git restore sort.c](screenshots/11.png)
+![Откат изменений через git restore sort.c](screenshots/17.png)
 
-![Отправка ветки mybranch на удалённый репозиторий](screenshots/12.png)
+![Отправка ветки mybranch](screenshots/18.png)
 
 ### Часть 2. Ветки и ff-merge (пункты 1–19)
-- **Пункты 1–9:** В `master` создан файл `greeting.txt` со словом `hello`, затем создана и активирована ветка `feature/uppercase`, в которой содержимое изменено на `HELLO` и закоммичено.
+- **Пункты 1–9:** В `master` создан файл `greeting.txt` со словом `hello`, затем создана и активирована ветка `feature/uppercase`, в которой содержимое изменено на `HELLO` и закоммичено. 
 
-![Ветка feature/uppercase и граф коммитов](screenshots/13.png)
+![Ветка feature/uppercase и граф коммитов](screenshots/19.png)
+
+![Добавление изменений в greeting.txt](screenshots/20.png)
 
 - **Пункты 10–19:** После возврата на `master` файл `greeting.txt` содержал `hello`. После сравнения (`git diff master feature/uppercase`) выполнено слияние `git merge feature/uppercase` в режиме `Fast-forward`, содержимое `greeting.txt` обновилось на `HELLO`, а ветка `feature/uppercase` удалена. Далее ветка `mybranch` влита в `master`, итоговый граф и отчёт отправлены на GitHub.
 
 ![Слияние веток и итоговый граф коммитов](screenshots/14.png)
-
-## Оценка 4. Индексация, откат изменений и ff-merge
-
-### Часть 1. Работа с git diff и git restore (пункты 1–23)
-- **Пункты 3–7:** До `git add` команда `git diff` показывает добавление `main()` в `sort.c`, а `git diff --staged` пуст. После `git add sort.c` ситуация меняется на противоположную: `git diff` пуст, а `git diff --staged` отображает индексированные изменения.
-- **Пункты 8–14:** После удаления элемента массива в `sort.c` файл отобразился в `git status` дважды: в индексе (`{4, 2, 0}`) и в неиндексированных изменениях (`{4, 2}`). Команда `git diff` показала разницу между рабочей копией и индексом, а `git diff --staged` — между индексом и последним коммитом. Команда `git restore --staged sort.c` отменила индексацию.
-
-![Разница между git diff и git diff --staged](screenshots/11.png)
-
-![Двойной статус файла и git restore --staged](screenshots/12.png)
-
-- **Пункты 15–23:** Изменения зафиксированы коммитом в `mybranch`. После добавления `printf("hello git\n");` в `main()` команда `git restore sort.c` откатила неиндексированные правки к состоянию последнего коммита, а обновлённая ветка `mybranch` отправлена на GitHub.
-
-![Коммит в mybranch и добавление printf](screenshots/13.png)
-
-![Откат изменений через git restore sort.c](screenshots/14.png)
-
-![Отправка ветки mybranch на удалённый репозиторий](screenshots/15.png)
-
-### Часть 2. Ветки и ff-merge (пункты 1–19)
-- **Пункты 1–9:** В `master` создан файл `greeting.txt` со словом `hello`, затем создана и активирована ветка `feature/uppercase`, в которой содержимое изменено на `HELLO` и закоммичено.
-
-![Ветка feature/uppercase и граф коммитов](screenshots/16.png)
-
-- **Пункты 10–19:** После возврата на `master` файл `greeting.txt` содержал `hello`. После сравнения (`git diff master feature/uppercase`) выполнено слияние `git merge feature/uppercase` в режиме `Fast-forward`, содержимое `greeting.txt` обновилось на `HELLO`, а ветка `feature/uppercase` удалена. Далее ветка `mybranch` влита в `master`, итоговый граф и отчёт отправлены на GitHub.
 
 ![Слияние веток и итоговый граф коммитов](screenshots/17.png)
 ![Скрин 18](screenshots/18.png)
@@ -110,4 +94,4 @@
 ![Скрн 20](screenshots/20.png)
 ![Скрин 21](screenshots/21.png)
 ![Скрин 22](screenshots/22.png)
-![Скрин 23]](screenshots/23.png)
+![Скрин 23](screenshots/23.png)
